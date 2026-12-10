@@ -1,0 +1,18 @@
+F1 K=8 m=3: 840 ordered pairs, max E T = 7.803434 (table 7.803), packed-mid = 5.630371 (table 5.630)
+F1 K=8 m=2: 336 ordered pairs, max E T = 3.233412 (table 3.233), packed-mid = 2.417484 (table 2.417)
+F1 K=10 m=5: 6300 ordered pairs, max E T = 26.598531 (table 26.599), packed-mid = 14.009688 (table 14.010)
+F2: m = 3, six digits
+  K=12 tau*=7.836919  8 - tau* = 0.163081  K(8 - tau*) = 1.9570  argmax=((1, 5, 1, 5), 2) [2s]
+  K=16 tau*=7.864628  8 - tau* = 0.135372  K(8 - tau*) = 2.1660  argmax=((1, 7, 1, 7), 2) [0s]
+  K=20 tau*=7.884221  8 - tau* = 0.115779  K(8 - tau*) = 2.3156  argmax=((1, 9, 1, 9), 2) [1s]
+  K=24 tau*=7.898416  8 - tau* = 0.101584  K(8 - tau*) = 2.4380  argmax=((1, 11, 1, 11), 2) [1s]
+  K=32 tau*=7.917358  8 - tau* = 0.082642  K(8 - tau*) = 2.6445  argmax=((1, 15, 1, 15), 2) [3s]
+  K=40 tau*=7.929332  8 - tau* = 0.070668  K(8 - tau*) = 2.8267  argmax=((1, 19, 1, 19), 2) [18s]
+  K=48 tau*=7.937558  8 - tau* = 0.062442  K(8 - tau*) = 2.9972  argmax=((1, 23, 1, 23), 2) [20s]
+  K=56 tau*=7.944375  8 - tau* = 0.055625  K(8 - tau*) = 3.1150  argmax=((31, 1, 23, 1), 1) [26s]
+  fit degree 1 in 1/K on K >= 20: limit a = 7.97643
+  fit degree 2 in 1/K on K >= 20: limit a = 7.98406
+  fit degree 3 in 1/K on K >= 20: limit a = 7.98905
+  fit degree 1 in 1/K on K >= 32: limit a = 7.97967
+  fit degree 2 in 1/K on K >= 32: limit a = 7.98958
+PART F PASSED

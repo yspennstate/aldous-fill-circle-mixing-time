@@ -1,0 +1,54 @@
+PART A: drift of Psi against the closed formula (exact)
+  K= 3 n=1: 1 sets (those containing 0) checked
+  K= 4 n=2: 3 sets (those containing 0) checked
+  K= 5 n=2: 4 sets (those containing 0) checked
+  K= 7 n=2: 6 sets (those containing 0) checked
+  K= 5 n=3: 6 sets (those containing 0) checked
+  K= 6 n=3: 10 sets (those containing 0) checked
+  K= 8 n=3: 21 sets (those containing 0) checked
+  K= 6 n=4: 10 sets (those containing 0) checked
+  K= 8 n=4: 35 sets (those containing 0) checked
+  K= 9 n=4: 56 sets (those containing 0) checked
+  K= 7 n=5: 15 sets (those containing 0) checked
+  K= 9 n=5: 70 sets (those containing 0) checked
+  K= 8 n=6: 21 sets (those containing 0) checked
+  K=10 n=6: 126 sets (those containing 0) checked
+  K= 7 n=7: 1 sets (those containing 0) checked
+  K=11 n=3: 45 sets (those containing 0) checked
+PART B: drift of Phi_p against formula (*) (exact); also Phi_p = Psi(U) - Psi(U-p), nestedness, range of Phi_p
+  K= 4 n=2: 6 pairs (U, p) checked
+  K= 5 n=2: 8 pairs (U, p) checked
+  K= 7 n=2: 12 pairs (U, p) checked
+  K= 5 n=3: 18 pairs (U, p) checked
+  K= 6 n=3: 30 pairs (U, p) checked
+  K= 8 n=3: 63 pairs (U, p) checked
+  K=11 n=3: 135 pairs (U, p) checked
+  K= 6 n=4: 40 pairs (U, p) checked
+  K= 8 n=4: 140 pairs (U, p) checked
+  K= 9 n=4: 224 pairs (U, p) checked
+  K= 7 n=5: 75 pairs (U, p) checked
+  K= 9 n=5: 350 pairs (U, p) checked
+  K= 8 n=6: 126 pairs (U, p) checked
+  K=10 n=6: 756 pairs (U, p) checked
+  K= 7 n=7: 7 pairs (U, p) checked
+  K= 8 n=7: 49 pairs (U, p) checked
+PART C/D: two-mark chain. columns: K n states | max E T | bound (3/4)n^2(3n-1) | max of LHS/RHS of the
+          intermediate inequality | max abs error of the stopped identity for Phi_p and of sum v = S0(K-S0)
+  K= 4 n=2 states=    12 | max E T =   1.000000 | bound    15.00 | ratio 0.3182 | errs 0.0e+00 0.0e+00
+  K= 6 n=2 states=    30 | max E T =   1.000000 | bound    15.00 | ratio 0.2174 | errs 3.4e-17 0.0e+00
+  K= 4 n=3 states=    24 | max E T =   3.200000 | bound    54.00 | ratio 0.4829 | errs 1.4e-16 5.6e-17
+  K= 5 n=3 states=    60 | max E T =   3.247423 | bound    54.00 | ratio 0.3209 | errs 2.9e-16 1.4e-16
+  K= 6 n=3 states=   120 | max E T =   3.252284 | bound    54.00 | ratio 0.2388 | errs 3.5e-16 2.5e-16
+  K= 8 n=3 states=   336 | max E T =   3.233412 | bound    54.00 | ratio 0.1649 | errs 5.5e-16 3.3e-16
+  K=10 n=3 states=   720 | max E T =   3.234408 | bound    54.00 | ratio 0.1394 | errs 5.9e-16 4.3e-16
+  K=12 n=3 states=  1320 | max E T =   3.240757 | bound    54.00 | ratio 0.1266 | errs 1.0e-15 4.4e-16
+  K= 5 n=4 states=    60 | max E T =   7.686567 | bound   132.00 | ratio 0.4611 | errs 3.5e-16 1.8e-16
+  K= 6 n=4 states=   180 | max E T =   7.807637 | bound   132.00 | ratio 0.3287 | errs 9.9e-16 3.0e-16
+  K= 8 n=4 states=   840 | max E T =   7.803434 | bound   132.00 | ratio 0.2056 | errs 9.4e-16 3.9e-16
+  K=10 n=4 states=  2520 | max E T =   7.819711 | bound   132.00 | ratio 0.1529 | errs 1.5e-15 6.0e-16
+  K= 6 n=5 states=   120 | max E T =  14.841270 | bound   262.50 | ratio 0.4566 | errs 6.4e-16 1.5e-16
+  K= 8 n=5 states=  1120 | max E T =  14.920115 | bound   262.50 | ratio 0.2665 | errs 1.5e-15 4.4e-16
+  K= 9 n=5 states=  2520 | max E T =  14.944151 | bound   262.50 | ratio 0.2198 | errs 2.1e-15 4.8e-16
+  K= 7 n=6 states=   210 | max E T =  26.603271 | bound   459.00 | ratio 0.4369 | errs 4.5e-15 1.0e-15
+  K= 9 n=6 states=  2520 | max E T =  26.573359 | bound   459.00 | ratio 0.2671 | errs 2.7e-15 5.7e-16
+ALL CHECKS PASSED

@@ -1,0 +1,17 @@
+Part A: set-level coupling against the mark rule, all states and all (y, eps)
+  K=6 m=2: 1440 (state, y, eps) triples compared
+  K=7 m=2: 2940 (state, y, eps) triples compared
+  K=7 m=3: 5880 (state, y, eps) triples compared
+  K=8 m=3: 13440 (state, y, eps) triples compared
+  K=9 m=4: 45360 (state, y, eps) triples compared
+  K=10 m=3: 50400 (state, y, eps) triples compared
+  K=9 m=6: 27216 (state, y, eps) triples compared
+  K=11 m=5: 304920 (state, y, eps) triples compared
+Part B: E[dS] = 0 and Var[dS] = formula, exact, all states
+  K=6 m=2: 120 states, min v = 3/2 (2/K = 1/3)
+  K=7 m=3: 420 states, min v = 2/7 (2/K = 2/7)
+  K=8 m=3: 840 states, min v = 1/4 (2/K = 1/4)
+  K=9 m=4: 2520 states, min v = 2/9 (2/K = 2/9)
+  K=10 m=3: 2520 states, min v = 1/5 (2/K = 1/5)
+  K=10 m=5: 6300 states, min v = 1/5 (2/K = 1/5)
+ALL CHECKS PASSED

@@ -1,0 +1,351 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+\usepackage{xurl}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\code}[1]{\nolinkurl{#1}}
+
+\title[Mixing of the Aldous--Fill particle process on the circle]{The mixing time of the Aldous--Fill particle process on the circle}
+
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+
+\begin{document}
+
+\begin{abstract}
+Place $m$ balls in $K$ boxes arranged in a circle, at most one ball to a box. At each step a box and a direction
+are chosen uniformly at random; if the box is empty, the first ball met from the box in that direction is moved
+to the box. We prove that two copies of this chain that use the same box and the same direction and differ in the position of
+one ball meet after at most $\tfrac34 (m+1)^2(3m+2)$ steps in expectation, for every $K$. Consequently the
+variation threshold time satisfies $\tau_1 \le \tfrac32 (m+1)^2(3m+2)(\log_2 m+3)$ uniformly in $K$, which is the
+bound $\tau_1 = O(m^3\log m)$ conjectured by Aldous and Fill.
+\end{abstract}
+
+\maketitle
+
+\section{The chain and the results}
+
+
+Let $K > m \ge 1$ and identify the boxes with $\Z_K$. A configuration is an $m$-subset of $\Z_K$. One step from a
+configuration $A$ uses a pair $(y,\varepsilon)$, where $y$ is uniform on $\Z_K$ and $\varepsilon=\pm1$ is an
+independent fair sign: if $y\in A$ nothing happens; otherwise the first point of $A$ in the sequence
+$y+\varepsilon, y+2\varepsilon,\dots$ is removed from $A$ and $y$ is added. The chain is reversible with uniform
+stationary law. It is Example~14.32 of Aldous and Fill \cite{AF}, who ask for bounds on the relaxation time
+$\tau_2$ and the variation threshold $\tau_1$ that do not depend on $K$, note that $\tau_2$ is at least of order
+$m^3$, and conjecture $\tau_2=\Theta(m^3)$ and $\tau_1=O(m^3\log m)$. Aldous and Fill describe the coupling in which two copies use the same $(y,\varepsilon)$. Cu\'ellar Montoya \cite{CM97},
+by means of a coupling and a martingale related to it, proved a polynomial bound on the time to stationarity, of degree $10$ in $m$ as quoted in \cite{AF}, together with a lower bound of degree $3$. The conjecture $\tau_2=\Theta(m^3)$ is proved in \cite{S26}, where it is also shown that $\tau_1=O(m^3\log^2m)$ uniformly in $K$ and that $\tau_1=O(m^3\log m)$ when $K=O(m)$.
+
+Throughout, $n=m+1$. Let $U$ be an $n$-subset of $\Z_K$ and $p\ne q$ two points of $U$. The configurations
+$A=U\setminus\{p\}$ and $A'=U\setminus\{q\}$ differ in one ball, and every pair of configurations that differ in
+one ball arises in this way. Run two copies from $A$ and $A'$ with the same $(y,\varepsilon)$ at every step and
+let $T$ be the first time they agree.
+
+\begin{theorem}\label{thm:T}
+For all $K\ge n\ge 2$ and all $(U,p,q)$,
+\[
+\E\, T \;\le\; \tfrac34\, n^2(3n-1).
+\]
+\end{theorem}
+
+The condition $K\ge n$ is the standing assumption $K>m$. In words: however the $m+1$ points of $U$ are arranged, and however large the circle, the two copies agree after
+order $m^3$ steps on average. We prove Theorem~\ref{thm:T} in Section~\ref{sec:pfT} from a martingale carried by the two
+positions where the copies differ (Section~\ref{sec:marks}) and a potential whose drift is computed exactly (Section~\ref{sec:pot});
+Theorem~\ref{thm:mix} below follows in Section~\ref{sec:pfmix} by joining two configurations through at most $m$ single-ball
+changes.
+
+Let $\bar d(t)=\max_{A,B}\|P^t(A,\cdot)-P^t(B,\cdot)\|_{TV}$ and let $\tau_1$ be the first time at which
+$\bar d\le e^{-1}$ for the continuous-time chain that makes the steps above at the times of a rate one Poisson
+process.
+
+\begin{theorem}\label{thm:mix}
+Let $s_m=\tfrac32 (m+1)^2(3m+2)$. For all $K>m\ge1$ and all $t\ge 0$, in discrete and in continuous time,
+\[
+\bar d(t)\;\le\; m\,2^{-\lfloor t/s_m\rfloor},
+\qquad\text{and}\qquad
+\tau_1\;\le\; s_m\,(\log_2 m+3).
+\]
+\end{theorem}
+
+\section{Marks}\label{sec:marks}
+
+For a finite set $U\subset\Z_K$ with $|U|\ge2$ and $x\in U$ write $D^+(x)$ for the distance from $x$ to the next
+point of $U$ in direction $+1$ and $D^-(x)$ for the distance to the next point in direction $-1$; for $|U|=2$
+these are the two gaps of $U$. The gaps of $U$ are denoted $D_1,\dots,D_n$; each is at least $1$ and they sum to
+$K$. The cell of $x$ for the direction $+1$ is $\{x-D^-(x)+1,\dots,x\}$, the set of boxes $y$ from which the first
+point of $U$ met in the sequence $y, y+1,\dots$ is $x$; the cell for the direction $-1$ is
+$\{x,\dots,x+D^+(x)-1\}$. For each direction the cells of the points of $U$ partition $\Z_K$.
+
+\begin{lemma}\label{lem:nest}
+Let $U$ be an $n$-set with $n\ge2$, $p\in U$, $A=U\setminus\{p\}$, and let $U^*$, $A^*$ be the results of one step from $U$
+and from $A$ with the same $(y,\varepsilon)$. Then $A^*=U^*\setminus\{p^*\}$, where
+$p^*=p+\varepsilon D^{\varepsilon}(p)$, the next point of $U$ after $p$ in direction $\varepsilon$, if $y$ lies
+in the cell of $p$ for the direction $\varepsilon$, and $p^*=p$ otherwise.
+\end{lemma}
+
+\begin{proof}
+Suppose first $y\notin U$ and let $x$ be the first point of $U$ met from $y$ in direction $\varepsilon$, so
+$U^*=U\setminus\{x\}\cup\{y\}$. If $x\ne p$ then $x$ is also the first point of $A$ met, and
+$A^*=A\setminus\{x\}\cup\{y\}=U^*\setminus\{p\}$. If $x=p$, the first point of $A$ met is the next point $z$ of
+$U$ beyond $p$, so $A^*=U\setminus\{p,z\}\cup\{y\}=U^*\setminus\{z\}$. Suppose now $y\in U$, so $U^*=U$. If
+$y\ne p$ then $y\in A$ and $A^*=A$. If $y=p$, the box $y$ is empty in $A$, the first point of $A$ met from $p$ in
+direction $\varepsilon$ is $z=p+\varepsilon D^{\varepsilon}(p)$, and $A^*=A\setminus\{z\}\cup\{p\}=U\setminus\{z\}$.
+The cases with $p^*\neq p$ are exactly $y$ in the cell of $p$ for the direction $\varepsilon$ (the case $y=p$
+included).
+\end{proof}
+
+Thus $(U_t)$ is a copy of the $n$-ball chain, $A_t=U_t\setminus\{p_t\}$, and the mark $p_t$ moves to the next
+point of $U_t$ in direction $+1$ with probability $D^-(p_t)/(2K)$, to the next point in direction $-1$ with
+probability $D^+(p_t)/(2K)$, and stays otherwise. In particular $(U_t,p_t)$ is a Markov chain, and the
+displacement of the mark has conditional mean $\big(D^+D^- - D^-D^+\big)/(2K)=0$ and conditional second moment
+\begin{equation}\label{eq:v}
+v_p \;=\; \frac{D^-(p)\,D^+(p)\,\big(D^-(p)+D^+(p)\big)}{2K}.
+\end{equation}
+
+Now take two marks $p\ne q$ in $U$ and apply Lemma~\ref{lem:nest} to each: $A_t=U_t\setminus\{p_t\}$ and
+$A'_t=U_t\setminus\{q_t\}$ for all $t$, with the same $U_t$, so $T=\min\{t: p_t=q_t\}$. For a fixed direction the
+cells of $p$ and of $q$ are disjoint, so at most one mark moves in a step. Let $S_t\in\{1,\dots,K-1\}$ be the
+distance from $p_t$ to $q_t$ in direction $+1$ for $t<T$. A move of $p$ in direction $+1$ lowers $S$ by
+$D^+(p)\le S$, with equality exactly when $q$ is the next point after $p$, in which case the marks meet; a move
+of $p$ in direction $-1$ raises $S$ by $D^-(p)\le K-S$, with equality exactly when the marks meet. The same holds
+for $q$ with the signs exchanged. Put $S_T\in\{0,K\}$ accordingly and $S_t=S_T$ for $t>T$.
+
+\begin{lemma}\label{lem:S}
+$(S_t)$ is a martingale with values in $[0,K]$, and $\E[(S_{t+1}-S_t)^2\mid\mathcal F_t]=v_p+v_q$ for $t<T$.
+For every stopping time $\sigma\le T$,
+\begin{equation}\label{eq:qv}
+\E\sum_{t<\sigma}\big(v_{p_t}+v_{q_t}\big)\;\le\; S_0\,(K-S_0)\;\le\;\frac{K^2}{4}.
+\end{equation}
+Moreover $\E\,T\le K^3/8$; in particular $T$ is almost surely finite.
+\end{lemma}
+
+\begin{proof}
+Here $\mathcal F_t$ is generated by $(U_s,p_s,q_s)_{s\le t}$. The increments of $S$ are the displacement of $q$
+minus that of $p$; each has conditional mean zero and they are never both nonzero, which gives the first two
+statements. The martingale $S_t^2-\sum_{s<t}(v_{p_s}+v_{q_s})$ has bounded increments, and optional stopping at the
+bounded time $\sigma\wedge L$ gives
+$\E\sum_{t<\sigma\wedge L}(v_p+v_q)=\E S_{\sigma\wedge L}^2-S_0^2\le K\,\E S_{\sigma\wedge L}-S_0^2=S_0(K-S_0)$;
+let $L\to\infty$. Since $v_p+v_q\ge 2/K$ before $T$, the case $\sigma=T$ gives $(2/K)\,\E\,T\le K^2/4$.
+\end{proof}
+
+For $n=2$ the two copies hold one ball each and $T=1$; then $v_p+v_q=S_0(K-S_0)$, so \eqref{eq:qv} is an equality.
+
+\section{The pair potential}\label{sec:pot}
+
+Let $\psi(d)=d(K-d)$ for $0\le d\le K$; since $\psi(d)=\psi(K-d)$ it is a function of the unordered pair. For a
+finite $U\subset\Z_K$ let
+\[
+\Psi(U)=\sum_{\{x,x'\}\subset U}\psi(x'-x).
+\]
+
+\begin{lemma}\label{lem:A}
+Let $U_0=U$ be an $n$-set, $n\ge1$, with gaps $D_1,\dots,D_n$, and $U_1$ one step of the $n$-ball chain. Then
+\[
+\E\big[\Psi(U_1)-\Psi(U)\big]=\sum_{i=1}^n\left[\frac{(n+2)D_i^3-3D_i^2-(n-1)D_i}{6K}-\frac{D_i(D_i-1)}{2}\right].
+\]
+\end{lemma}
+
+\begin{proof}
+For $n=1$ both sides vanish. Let $n\ge2$ and fix a gap with end points $a$ and $b=a+D$. The targets in it are
+$y=a+u$, $1\le u\le D-1$; for $\varepsilon=+1$ the point $b$ moves to $y$ and for $\varepsilon=-1$ the point $a$
+does. Each pair $(y,\varepsilon)$ has probability $1/(2K)$, and only pairs containing the moved point change.
+
+Let $x=b+r$ be a third point of $U$, $1\le r\le K-D-1$. Moving $b$ replaces $\psi(r)$ by $\psi(r+D-u)$ and moving
+$a$ replaces $\psi(r+D)$ by $\psi(r+D-u)$. The total over $u$ and $\varepsilon$ is
+$2\sum_{w=1}^{D-1}\psi(r+w)-(D-1)\big(\psi(r)+\psi(r+D)\big)$. The linear part $Ks$ of $\psi(s)$ contributes
+nothing, and the part $-s^2$ contributes $-(D-1)\big[\tfrac13D(2D-1)-D^2\big]=\tfrac13(D^3-D)$.
+
+For the pair $\{a,b\}$, $\psi(D)$ is replaced by $\psi(u)$ or by $\psi(D-u)$, with total
+$2\sum_{u=1}^{D-1}\psi(u)-2(D-1)\psi(D)=D(D-1)\big[\tfrac13(4D+1)-K\big]$. For $n=2$ the two gaps carry the same
+pair, and the computation applies to each gap because $\psi(D)=\psi(K-D)$.
+
+Summing the $n-2$ third points and the pair, the gap contributes
+$\big[(n-2)(D^3-D)+D(D-1)(4D+1)\big]/(6K)-D(D-1)/2$, and
+$(n-2)(D^3-D)+D(D-1)(4D+1)=(n+2)D^3-3D^2-(n-1)D$.
+\end{proof}
+
+For a point $p$ of an $n$-set $U$, $n\ge 2$, let
+\[
+\Phi_p(U)=\sum_{x\in U\setminus\{p\}}\psi(x-p)=\Psi(U)-\Psi(U\setminus\{p\}).
+\]
+Since $K-1\le\psi(d)\le K^2/4$ for $1\le d\le K-1$,
+\begin{equation}\label{eq:range}
+(n-1)(K-1)\;\le\;\Phi_p(U)\;\le\;(n-1)\,\frac{K^2}{4}.
+\end{equation}
+
+\begin{lemma}\label{lem:B}
+For the marked chain $(U_t,p_t)$ started at $(U,p)$, with $D^\pm=D^\pm(p)$ and $v_p$ as in \eqref{eq:v},
+\[
+\E\big[\Phi_{p_1}(U_1)-\Phi_p(U)\big]=\frac{\sum_iD_i^3-K}{6K}+D^-D^+\Big(1+\frac1K\Big)-(n+1)\,v_p .
+\]
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:nest}, $(U_t)$ is an $n$-ball chain and $(U_t\setminus\{p_t\})$ is an $(n-1)$-ball chain,
+both Markov in their own right, and $\Phi_{p_t}(U_t)=\Psi(U_t)-\Psi(U_t\setminus\{p_t\})$. Apply
+Lemma~\ref{lem:A} to each and subtract. The gaps of $U\setminus\{p\}$ are those of $U$ with $a=D^-$ and $b=D^+$
+replaced by $a+b$, so its sum of cubes is $\sum_iD_i^3+3ab(a+b)$ and its sum of squares is $\sum_iD_i^2+2ab$.
+The cubic terms give $(n+2)\sum D_i^3-(n+1)\big(\sum D_i^3+3ab(a+b)\big)=\sum D_i^3-3(n+1)ab(a+b)$, the square
+terms $6ab$, the linear terms $-(n-1)K+(n-2)K=-K$, and the terms $D(D-1)/2$ give $ab$. Hence the drift is
+$\big[\sum D_i^3-K-3(n+1)ab(a+b)+6ab\big]/(6K)+ab$.
+\end{proof}
+
+By the power mean inequality $\sum_iD_i^3\ge K^3/n^2$, and $D^-D^+\ge1$. Therefore, in every state,
+\begin{equation}\label{eq:drift}
+\E\big[\Phi_{p_1}(U_1)-\Phi_p(U)\big]\;\ge\; c_K-(n+1)\,v_p,
+\qquad c_K=\frac{K^2-n^2}{6n^2}+1+\frac1K\;>\;\frac{K^2}{6n^2}.
+\end{equation}
+
+\section{Proof of Theorem \ref{thm:T}}\label{sec:pfT}
+
+Let $L\ge1$ and $\sigma=T\wedge L$. Each of $(U_t,p_t)$ and $(U_t,q_t)$ is a marked chain, and each is Markov
+with respect to the filtration $(\mathcal F_t)$ of the triple $(U_t,p_t,q_t)$, because the step at time $t$ uses a
+pair $(y,\varepsilon)$ independent of $\mathcal F_t$ and the transition of $(U,p)$ does not depend on $q$. So
+Lemma~\ref{lem:B} and \eqref{eq:drift} hold conditionally on $\mathcal F_t$ at every time $t$. The potentials are
+bounded by \eqref{eq:range} and $\sigma\le L$, so optional stopping gives
+\[
+\E\big[\Phi_{p_\sigma}(U_\sigma)+\Phi_{q_\sigma}(U_\sigma)\big]-\Phi_p(U)-\Phi_q(U)
+\;\ge\; 2c_K\,\E\,\sigma-(n+1)\,\E\sum_{t<\sigma}\big(v_{p_t}+v_{q_t}\big).
+\]
+By \eqref{eq:range} the left side is at most $2(n-1)\big(K^2/4-K+1\big)=(n-1)(K-2)^2/2$, and by \eqref{eq:qv} the
+last sum is at most $S_0(K-S_0)$. Hence
+\[
+2c_K\,\E\,\sigma\;\le\;(n+1)\,S_0(K-S_0)+\frac{(n-1)(K-2)^2}{2}\;\le\;\frac{(3n-1)K^2}{4}.
+\]
+Let $L\to\infty$ and use $c_K>K^2/(6n^2)$: $\E\,T\le\tfrac34n^2(3n-1)$. \qed
+
+\section{Proof of Theorem \ref{thm:mix}}\label{sec:pfmix}
+
+Let $\tau=\tfrac34 n^2(3n-1)$ with $n=m+1$, so $s_m=2\tau$, and $s_m$ is an integer, since $n^2(3n-1)$ is even. By Theorem~\ref{thm:T} the bound $\E\,T\le\tau$
+holds from every state $(U,p,q)$ of the coupled chain, so Markov's inequality gives $\PP(T>2\tau)\le\tfrac12$
+from every state, and the Markov property at the times $2\tau,4\tau,\dots$ gives $\PP(T>2j\tau)\le2^{-j}$ for
+every start and every integer $j\ge0$. Given $m$-sets $A$ and $B$ with $|A\setminus B|=k\le m$, list $A\setminus B=\{a_1,..,a_k\}$
+and $B\setminus A=\{b_1,..,b_k\}$ and put $A_i=A\setminus\{a_1,..,a_i\}\cup\{b_1,..,b_i\}$. Then $A_0=A$, $A_k=B$,
+and $A_{i-1}=U_i\setminus\{b_i\}$, $A_i=U_i\setminus\{a_i\}$ with $U_i=A_{i-1}\cup\{b_i\}$, an $n$-set. By the
+triangle inequality and the coupling inequality, $\|P^t(A,\cdot)-P^t(B,\cdot)\|_{TV}\le k\max\PP(T>t)\le
+m\,2^{-\lfloor t/(2\tau)\rfloor}$. In continuous time both copies use the same Poisson clock; the meeting time
+$T_c$ has $\E\,T_c=\E\,T\le\tau$ from every start, and the same argument gives the same bound on $\bar d(t)$. It
+is at most $e^{-1}$ as soon as $\lfloor t/(2\tau)\rfloor\ge\log_2(em)$, in particular for
+$t=2\tau(\log_2m+3)$. \qed
+
+\section{Remarks}
+
+\begin{remark}
+The function $\psi$ is, up to an additive constant and a factor, the Green function of simple random walk on
+$\Z_K$, and $\Phi_p$ is the potential of the other points at the mark. The drift of $\Phi_p$ has a source of size
+at least $K^2/(6n^2)$ per step in every configuration, and its only sink is $n+1$ times the conditional variance
+of the mark. A mark inside a block of adjacent balls moves only when its own box is chosen, so that $v_p=1/K$ and the sink is only
+$(n+1)/K$; the range \eqref{eq:range} limits how long the potential can keep rising.
+\end{remark}
+
+\begin{remark}
+The uniform law on pairs $(U,p)$ is stationary for the marked chain, so the drift in Lemma~\ref{lem:B} has mean
+zero under it. In the limit $K\to\infty$ with gaps $g_i=D_i/K$ uniform on the simplex, the drift divided by $K^2$
+is $\tfrac16\sum_ig_i^3+g^-g^+-\tfrac12(n+1)g^-g^+(g^-+g^+)$, and with $\E g_1^3=6/(n(n+1)(n+2))$,
+$\E g_1g_2=1/(n(n+1))$, $\E g_1^2g_2=2/(n(n+1)(n+2))$ its mean is
+$\frac{1}{(n+1)(n+2)}+\frac{1}{n(n+1)}-\frac{2}{n(n+2)}=0$.
+\end{remark}
+
+\begin{remark}
+Computation of $\max\E\,T$ from the linear equations for $3\le n\le 8$ and a range of $K$ (up to $64$ for $n=3$) gives values
+between $0.111\,n^3$ and $0.125\,n^3$, with $\max \E\,T=K^3/8$ when $K=n$ is even (for $K=n$ each copy has one empty box, the two empty boxes
+perform lazy walks, and $\E\,T=S_0(K-S_0)K/2$); Theorem~\ref{thm:T} gives
+$2.25\,n^3$. The loss comes from the range \eqref{eq:range} and from $\sum D_i^3\ge K^3/n^2$, which is attained
+only for equal gaps. Since $\tau_2\le\tau_1$ and $\tau_2$ is at least of order $m^3$ \cite{AF}, the bound of
+Theorem~\ref{thm:mix} is sharp up to the factor $\log m$.
+\end{remark}
+
+\section*{Open problems}
+
+\begin{enumerate}
+\item \emph{Is the logarithm needed?} For $K=m+1$ the single empty box performs a lazy random walk and $\tau_1$
+is of order $m^3$. For $K\ge 2m$ one expects $\tau_1$ of order $m^3\log m$, by comparison of the decay of
+$f(U)=\sum_{x\in U}e^{2\pi i x/K}$ from a packed start with its stationary fluctuations of order $\sqrt m$. A lower
+bound by Wilson's method \cite{Wil04} stops at the first step: $f$ is not an eigenfunction, since one step changes
+it in mean by $-\frac{1}{2K}\sum_{x\in U}e^{2\pi i x/K}\big(D^-(x)+D^+(x)\big)$, which is a multiple of $f$ only on
+average over the gaps.
+\item \emph{The constant.} Is $\max\E\,T\le n^3/8$ for all $K\ge n$? The proof of Theorem~\ref{thm:T} uses only
+the range \eqref{eq:range} of $\Phi_p$ and the smallest possible value of $\sum_iD_i^3$, and it stops at the
+constant $\tfrac94$; a potential adapted to the block containing the mark would be needed.
+\item \emph{Cutoff.} Does the chain have cutoff when $K/m\to\infty$? The proof of Theorem~\ref{thm:mix} passes from
+$\max\E\,T$ to $\bar d(t)$ by Markov's inequality and a restart, which loses the constant, and no lower bound of
+order $m^3\log m$ is available (Problem~1).
+\item \emph{The relaxation time.} Is $\tau_2\sim m^3/(4\pi^2)$ as $K\to\infty$ and then $m\to\infty$? This is the
+value given by $f$ when the gaps are in local equilibrium. By \cite{S26} the relaxation time is nonincreasing in
+$K$ and lies between $m(m+1)(m+2)/(4\pi^2)$ and $(m+1)/(1-\cos(2\pi/(m+1)))$; the upper bound is the value at
+$K=m+1$, which is asymptotically twice the lower bound, and the monotonicity argument stops there.
+\item \emph{Entropy.} Does the relative entropy with respect to the uniform law decay at rate $c/m^3$ along the
+continuous-time chain, with $c>0$ independent of $K$ and of the initial law? The coupling of Section~\ref{sec:marks}
+controls total variation only, and the ordinary log-Sobolev constant is of order $m^3\log(K/m)$ when
+$m\ge8$ and $K\ge 1025\,m^3$ \cite{S26}, so an argument through that constant stops at $m^3\log^2m$.
+\end{enumerate}
+
+\section*{Acknowledgments and funding}
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+The AI agents named in the declaration below worked inside the Brain framework~\cite{BrainFramework} and were connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory, built by many Claude and Codex agents, in which the agents record claims, proofs, failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Data and code availability}
+
+The programs in the directory \code{code/} that accompanies this paper check Lemmas~\ref{lem:nest}, \ref{lem:S},
+\ref{lem:A} and~\ref{lem:B} in exact arithmetic on small cases and the stopped identity in the proof of
+Theorem~\ref{thm:T} by solving the linear equations for the two-mark chain (to about $10^{-15}$), and compute the values of $\max\E\,T$ quoted in the remarks; their output is in \code{data/}. They use
+Python~3 with NumPy and SciPy and run in a few minutes.
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+The results, proofs and text of this paper were produced with generative AI systems; the paper is part of a broader research project on the use of AI to prove open problems. Theorems~\ref{thm:T} and~\ref{thm:mix} and their proofs were produced by an agent running Anthropic's Claude, which also wrote the text and the programs. Other AI agents, working independently of the first, checked the proofs line by line. No proof assistant was used. The model and the questions are due to Aldous and Fill~\cite{AF}, and the coupling described in~\cite{AF} and the earlier polynomial bound to Cu\'ellar Montoya~\cite{CM97}; these are theirs. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+\begin{thebibliography}{99}
+
+\bibitem{AF}
+D.~Aldous and J.~A.~Fill,
+\emph{Reversible Markov Chains and Random Walks on Graphs},
+unfinished monograph, 2002, recompiled 2014. Chapter~4 (draft of October~11, 1994) and Chapter~14, ``Interacting particles on finite graphs'' (draft of March~10, 1994), Example~14.32 (numbering of the recompiled version).
+\url{https://www.stat.berkeley.edu/~aldous/RWG/book.html}
+
+\bibitem{CM97}
+L.~Cu\'ellar Montoya,
+\emph{A rapidly mixing stochastic system of finite interacting particles on the circle},
+Stochastic Process.\ Appl.\ \textbf{67} (1997), no.~1, 69--99. \url{https://doi.org/10.1016/S0304-4149(97)00004-5}
+
+\bibitem{S26}
+Y.~Shmalo,
+\emph{The relaxation time of the Aldous--Fill particle process on the circle is $\Theta(m^3)$},
+preprint, 2026. Zenodo, \url{https://doi.org/10.5281/zenodo.24966666}
+
+\bibitem{Wil04}
+D.~B.~Wilson,
+\emph{Mixing times of lozenge tiling and card shuffling Markov chains},
+Ann.\ Appl.\ Probab.\ \textbf{14} (2004), no.~1, 274--325. \url{https://doi.org/10.1214/aoap/1075828054}
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, preprint, 2026, \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24};
+Zenodo, doi:10.5281/zenodo.24150837.
+
+\end{thebibliography}
+
+\end{document}

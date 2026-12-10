@@ -1,0 +1,13 @@
+K=5 m=1: 20 states, every in-degree = 2K = 10: True
+K=6 m=2: 60 states, every in-degree = 2K = 12: True
+K=7 m=2: 105 states, every in-degree = 2K = 14: True
+K=7 m=3: 140 states, every in-degree = 2K = 14: True
+K=8 m=3: 280 states, every in-degree = 2K = 16: True
+K=9 m=4: 630 states, every in-degree = 2K = 18: True
+K=10 m=3: 840 states, every in-degree = 2K = 20: True
+K=10 m=6: 840 states, every in-degree = 2K = 20: True
+K=11 m=5: 2772 states, every in-degree = 2K = 22: True
+K=4 m=1: every step coalesces: True
+K=5 m=1: every step coalesces: True
+K=7 m=1: every step coalesces: True
+PART E PASSED
